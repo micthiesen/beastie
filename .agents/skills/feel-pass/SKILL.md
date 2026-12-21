@@ -3,11 +3,10 @@ name: feel-pass
 description: >
   Run Beastie's complete evidence-based game-feel workflow: experience the native game, adjudicate
   visual, interaction, behavioral, timing, audio, and emotional-readability findings, write a
-  durable review and comprehensive implementation contract, print an approval-ready Codex project
-  goal,
-  then execute the approved goal through repeated implementation and native review until no known
-  material improvements remain. Use for "feel review", "polish pass", "make it feel crafted",
-  implementing a feel-review design doc, or /feel-pass.
+  durable review and comprehensive implementation contract, print an approval-ready goal, then
+  execute the approved goal through implementation and a bounded number of native review rounds. Use
+  for "feel review", "polish pass", "make it feel crafted", implementing a feel-review design doc,
+  or /feel-pass.
 ---
 
 # Feel Pass
@@ -22,10 +21,8 @@ evidence-backed improvement. Do not treat green tests or the first implementatio
 - Use **Implement and iterate** only after the user explicitly approves or sets the goal. If the
   user asks to implement without using a goal, still follow the whole implementation phase in the
   current turn.
-- When the user approves the printed objective and asks to set it, create the Codex project goal
-  using that exact objective before planning or implementation.
-- Never create a Codex project goal merely because this skill triggered. The user must explicitly
-  approve the printed objective first.
+- The user sets the printed objective by sending it with `/goal`, or approves it in chat; either one
+  is the mandate. Never start implementing merely because this skill triggered.
 
 ## Read product authority
 
@@ -109,11 +106,11 @@ broader feel work produces a meaningfully better game.
 Update `docs/STATE.md` with a short pointer and make the implementation contract the recorded Next.
 Run `cargo xtask verify`, then commit and push the completed review artifacts per repository policy.
 
-### 5. Print the Codex project goal and stop
+### 5. Print the goal and stop
 
-Generate one Codex project goal from the final implementation contract. Print the exact objective
+Generate one goal from the final implementation contract. Print the exact objective
 in a fenced `text` block so the user can review or copy it. Do not store the goal in repository
-files. Do not create the goal or begin implementation in the same phase.
+files. Do not begin implementation in the same phase.
 
 Use this structure, replacing bracketed values with the actual document and experience:
 
@@ -130,10 +127,11 @@ more complete solution.
 Do not stop after the listed slices, the first successful capture, or green automated tests.
 Continue the implementation, normal debug build, synchronized native feel capture, full-speed
 subjective review, trace adjudication, code review, and further-fix loop until the complete original
-scope and every subsequently discovered worthwhile improvement are implemented; repeated review
-finds no known material issue worth fixing in the existing game experience; no accepted change
-weakens another feel area; cargo xtask verify passes; and [implementation-doc], the feel-review
-record, and docs/STATE.md accurately describe the final verified game.
+scope and every worthwhile improvement discovered on the way are implemented. Then run at most two
+more full review rounds, fix what they find, and list anything still open in the feel-review
+record. Finish when no accepted change weakens another feel area; cargo xtask verify passes; and
+[implementation-doc], the feel-review record, and docs/STATE.md accurately describe the final
+verified game.
 
 Exercise broad judgment and make substantial reworks or new authored assets when they produce the
 better result. Do not add unrelated roadmap features. Preserve Beastie's product invariants and
@@ -145,7 +143,7 @@ trailer, or distribution work unless the user separately requests it.
 
 ### 1. Establish checkpoints
 
-Read the active Codex project goal and the complete implementation contract. Inspect the current
+Read the approved goal and the complete implementation contract. Inspect the current
 code and evidence rather than assuming the plan's proposed mechanics still fit. Create a working
 plan that covers every normative section, migration, fixture, presentation layer, and acceptance
 criterion.
@@ -190,14 +188,15 @@ rhythm elsewhere.
 Run independent code-review and feel-review lenses against the final candidate. Triage their raw
 findings skeptically, fix everything that survives, and rerun affected evidence.
 
-After the final material change, complete at least two valid native review passes, including a
-fresh recapture wherever behavior or timing changed. Stop only when neither pass reveals a known
-material improvement worth making.
+Once the scope is implemented, run two valid native review rounds at most, each with a fresh
+recapture wherever behavior or timing changed. Have a fresh subagent that did not build the change
+judge the capture like a picky expert, then fix what survives your own check. After the second
+round, fix regressions and record remaining polish ideas in the review instead of starting a third.
 
 Complete only when:
 
 - every original and added acceptance criterion passes;
-- repeated native review reveals no known material improvement worth making in the experience;
+- the final review rounds are done, and polish left for later is listed in the review;
 - every accepted change has valid comparison evidence and no unresolved high-severity regression;
 - headless regression coverage and `cargo xtask verify` pass;
 - visible shell changes were exercised through the normal debug native path where practical;
