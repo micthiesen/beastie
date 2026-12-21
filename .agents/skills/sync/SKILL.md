@@ -16,9 +16,9 @@ necessarily drift. Existing user authorization applies throughout the workflow.
 - `sync-map.json` belongs to its project. It records peers, resources, and permanent
   differences. Never copy another project's map over it or put transient diff
   history in its notes.
-- Personal skills use `.agents/skills/`. Edit the canonical files directly. For
-  Stow-managed installations, edit the source package in its owning repository,
-  preserving discovery symlinks. Peer `skillPath` records a different source path.
+- Personal skills use `.agents/skills/`. Edit the canonical files directly. A
+  skill linked into the home directory is edited in the repository that owns it;
+  keep the links. Peer `skillPath` records a different source path.
 
 ## Reconcile
 
@@ -57,7 +57,7 @@ from its canonical `.agents/skills/sync/` directory.
 `peers` maps names to `{path, tokens?, skillPath?, notes?}`. Paths are relative to
 the project root or absolute/home-relative. `tokens` maps local identity strings
 to peer spellings. `skillPath` is relative to the peer root or absolute/home-relative;
-for a Stow package, use `codex/.agents/skills/sync`. Without `skillPath`, discovery
+for dotfiles, use `codex/.agents/skills/sync`. Without `skillPath`, discovery
 prefers `.agents/skills/sync`, falls back to an existing `.claude/skills/sync` for
 unmigrated peers, and reports the native path as missing if neither exists.
 
